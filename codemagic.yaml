@@ -1,0 +1,54 @@
+workflows:
+  ios-debug-build:
+    name: ALNOVA Attendance iOS Debug Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Prepare Flutter project
+        script: |
+          flutter --version
+          flutter create --platforms=ios .
+          flutter pub get
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
+      - name: Analyze
+        script: flutter analyze
+      - name: Build iOS without signing
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/Runner.app
+      - build/ios/archive/*.xcarchive
+
+  ios-signed-ipa:
+    name: ALNOVA Attendance Signed IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.alnova.attendance
+    integrations:
+      app_store_connect: codemagic
+    scripts:
+      - name: Prepare Flutter project
+        script: |
+          flutter create --platforms=ios .
+          flutter pub get
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
+      - name: Set bundle id and display name
+        script: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ALNOVA Attendance" ios/Runner/Info.plist
+          xcrun agvtool new-version -all 1
+      - name: Build signed IPA
+        script: flutter build ipa --release --export-options-plist=$CM_EXPORT_OPTIONS_PLIST
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log

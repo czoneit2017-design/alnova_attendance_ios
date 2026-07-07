@@ -1,0 +1,39 @@
+name: alnova_attendance_ios
+description: ALNOVA Attendance iOS WebView app for Multiattendance.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.10.0
+  webview_flutter_wkwebview: ^3.16.3
+  connectivity_plus: ^6.1.0
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.2
+  flutter_native_splash: ^2.4.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/alnova_logo.jpg
+
+flutter_launcher_icons:
+  ios: true
+  image_path: assets/images/alnova_logo.jpg
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#0f172a"
+  image: assets/images/alnova_logo.jpg
+  ios: true
+  android: false
+  web: false
